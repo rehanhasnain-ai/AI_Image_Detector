@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI vs Real Image Detector</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- Background particles (CSS + a bit of JS) -->
+  <div id="particles" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <h1 class="title">AI vs Real Image Detector</h1>
+        <p class="subtitle">Upload an image to estimate whether it looks AI-generated or real.</p>
+      </div>
+    </header>
+
+    <section class="panel glass">
+      <div class="drop-wrap">
+        <form id="uploadForm" class="dropzone" enctype="multipart/form-data">
+          <input id="fileInput" name="image" type="file" accept="image/png,image/jpeg,image/jpg,image/webp" hidden />
+
+          <div class="dropzone-inner">
+            <div class="icon" aria-hidden="true">⤒</div>
+            <div class="drop-title">Drag & drop an image</div>
+            <div class="drop-hint">or click to choose (PNG, JPG, JPEG, WEBP)</div>
+
+            <div class="actions-row">
+              <button id="chooseBtn" type="button" class="btn btn-primary">
+                Choose Image
+              </button>
+              <button id="uploadBtn" type="submit" class="btn btn-glow" disabled>
+                Upload & Predict
+              </button>
+              <button id="resetBtn" type="button" class="btn btn-ghost" disabled>
+                Reset
+              </button>
+            </div>
+
+            <div class="progress-wrap" aria-live="polite">
+              <div id="progressBar" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar-fill" style="width: 0%"></div>
+              </div>
+              <div id="progressText" class="progress-text">Ready</div>
+            </div>
+
+            <div class="error" id="errorBox" hidden></div>
+          </div>
+        </form>
+
+        <div class="preview">
+          <div class="preview-card">
+            <div class="preview-label">Preview</div>
+            <img id="previewImg" alt="Uploaded preview" src="" hidden />
+            <div id="previewPlaceholder" class="preview-placeholder" hidden>
+              No image selected.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass results" id="resultsSection" hidden>
+      <div class="results-header">
+        <h2>Prediction</h2>
+        <div class="spinner-row" id="spinnerRow" hidden>
+          <div class="spinner" aria-label="Processing"></div>
+          <div class="spinner-text">Analyzing image…</div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-card">
+          <div class="result-title">AI Generated</div>
+          <div class="result-value" id="aiValue">—</div>
+          <div class="result-sub" id="aiSub">Confidence</div>
+        </div>
+        <div class="result-card">
+          <div class="result-title">Real Image</div>
+          <div class="result-value" id="realValue">—</div>
+          <div class="result-sub" id="realSub">Confidence</div>
+        </div>
+
+        <div class="meter-card">
+          <div class="meter-title">Confidence Meter</div>
+          <div class="meter">
+            <div class="meter-fill" id="meterFill" style="width: 0%"></div>
+          </div>
+          <div class="meter-caption" id="meterCaption">—</div>
+        </div>
+      </div>
+
+      <!-- Bonus: heatmap placeholder area -->
+      <div class="heatmap-wrap">
+        <div class="heatmap-card">
+          <div class="heatmap-title">AI Signals Heatmap (Debug)</div>
+          <div class="heatmap-sub">Upgrade this section later to use a real model/Grad-CAM.</div>
+          <div class="heatmap-box">
+            <canvas id="heatmapCanvas" width="640" height="360"></canvas>
+          </div>
+          <div class="heatmap-future">
+            <div class="badge">Future upgrade</div>
+            <div>Integrate a deep learning model and render a true attention/activation map.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass footer-card">
+      <h3>How it works (simple heuristics)</h3>
+      <ul class="bullets">
+        <li>Sharpness (Laplacian variance)</li>
+        <li>Noise residual patterns</li>
+        <li>Texture consistency (local variance distribution)</li>
+        <li>Metadata/EXIF presence</li>
+      </ul>
+      <p class="muted">This is a starter detector. For best results, replace the heuristic predictor with a trained model.</p>
+    </section>
+
+    <footer class="footer">
+      <span class="muted">Built with Flask + Pillow + OpenCV + NumPy.</span>
+    </footer>
+  </main>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
+
